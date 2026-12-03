@@ -1,0 +1,743 @@
+{
+  "project": {
+    "name": "Windows XP Interactive Portfolio",
+    "owner": "Zahrina Salmadina Fanani",
+    "headline": "Grounded in Experience, Growing Through Innovation.",
+    "professional_identity": "Administration & Business Operations Professional",
+    "content_policy": {
+      "source_of_truth": "The supplied portfolio document is authoritative.",
+      "preserve_verbatim": true,
+      "rules": [
+        "Do not rewrite, paraphrase, shorten, expand, reorder, rename, or otherwise alter portfolio content.",
+        "Do not invent achievements, metrics, dates, responsibilities, tools, project outcomes, or links.",
+        "Use the supplied content exactly as provided.",
+        "Design and implementation must adapt to the content, not the other way around.",
+        "If a required asset or URL is missing, use an explicitly marked placeholder without inventing a value."
+      ]
+    }
+  },
+  "design_decisions": {
+    "visual_direction": "Authentic Windows XP",
+    "desktop_layout": "Full desktop with two-column icon arrangement on the left",
+    "opening": "Custom Windows XP-inspired boot experience",
+    "wallpaper": "Windows XP Bliss-style green hills and blue sky",
+    "interface_theme": "Windows XP Luna",
+    "typography": {
+      "primary": "Tahoma",
+      "system_labels": "MS Sans Serif",
+      "opening_headline": "Pixelify Sans or a visually equivalent pixel font",
+      "body_readability": "Prioritize readable system-style typography; use pixel fonts selectively."
+    },
+    "icons": "Consistent Windows XP-style icons; avoid mixing modern flat icon sets with the retro interface.",
+    "taskbar": "Classic blue Windows XP taskbar with green Start button",
+    "audio": {
+      "mode": "Optional",
+      "default": "Muted",
+      "autoplay": false,
+      "user_control": "Visible sound toggle in system tray",
+      "assets": "Use only legally usable sound assets."
+    },
+    "responsive": {
+      "desktop": "Full desktop simulation with draggable and resizable windows",
+      "tablet": "Preserve desktop aesthetic with adjusted dimensions and touch support",
+      "mobile": "Adapted compact desktop; icons in a readable grid and applications open full-screen or nearly full-screen"
+    },
+    "interaction_principles": [
+      "Authentic visual behavior without sacrificing usability.",
+      "All visible controls must work or clearly indicate that the function is unsupported.",
+      "Multiple application windows can coexist.",
+      "The active window must be visually distinguishable.",
+      "The taskbar must accurately reflect open and minimized applications.",
+      "No dead buttons, fake links, or invented system behavior."
+    ]
+  },
+  "opening_screen": {
+    "type": "Boot experience",
+    "headline": "Grounded in Experience, Growing Through Innovation.",
+    "loading_text": "Loading your experience...",
+    "ready_text": "SYSTEM READY",
+    "enter_button": "ENTER",
+    "sequence": [
+      "Show custom retro blue boot background.",
+      "Reveal headline with subtle pixel animation.",
+      "Show loading text and rectangular segmented progress bar.",
+      "Complete loading in approximately 2–3 seconds.",
+      "Display SYSTEM READY and ENTER.",
+      "On user click, transition into desktop.",
+      "Play startup sound only when sound has been enabled by the visitor."
+    ],
+    "session_behavior": "Do not replay the boot sequence when opening or closing desktop applications."
+  },
+  "desktop": {
+    "wallpaper": "Windows XP Bliss-style landscape",
+    "icon_layout": "Two columns on the left, following the supplied Windows XP desktop reference",
+    "icons": [
+      {
+        "label": "My Portfolio",
+        "application": "portfolio_explorer",
+        "icon_style": "Windows XP File Explorer / folder"
+      },
+      {
+        "label": "About Me",
+        "application": "about_explorer",
+        "icon_style": "Windows XP picture / folder"
+      },
+      {
+        "label": "Experience",
+        "application": "experience",
+        "icon_style": "Windows Messenger-inspired"
+      },
+      {
+        "label": "Curriculum Vitae",
+        "application": "cv_notepad",
+        "icon_style": "Windows XP Notepad"
+      },
+      {
+        "label": "Email",
+        "application": "email",
+        "icon_style": "Windows XP email",
+        "href": "mailto:zahrinafanani.work@gmail.com"
+      },
+      {
+        "label": "Connect With Me",
+        "application": "connect_browser",
+        "icon_style": "Internet Explorer-inspired"
+      }
+    ],
+    "icon_behavior": {
+      "single_click": "Select icon",
+      "double_click": "Open application",
+      "enter": "Open selected icon",
+      "escape": "Deselect when appropriate",
+      "empty_desktop_click": "Clear selection"
+    }
+  },
+  "window_system": {
+    "required_controls": [
+      "minimize",
+      "maximize",
+      "restore_down",
+      "close",
+      "drag",
+      "resize"
+    ],
+    "appearance": {
+      "title_bar": "Blue Windows XP Luna gradient",
+      "title_text": "White system-style text",
+      "frame": "Classic silver-gray Windows XP border",
+      "content_area": "White or light gray"
+    },
+    "behavior": [
+      "Windows can be dragged by their title bars.",
+      "Window control buttons must not trigger dragging.",
+      "Windows remain within the available desktop workspace.",
+      "Minimized windows remain represented in the taskbar.",
+      "Maximized windows keep the taskbar visible.",
+      "Restore Down returns to the previous size and position.",
+      "Closing a window removes its taskbar entry without affecting other windows.",
+      "The most recently interacted window becomes active and moves to the foreground.",
+      "Multiple windows can remain open simultaneously.",
+      "Opening an already-open application activates its existing window instead of creating an unnecessary duplicate.",
+      "Preserve application state and scroll position when minimizing and restoring."
+    ],
+    "suggested_default_sizes_px": {
+      "explorer": {
+        "width": 760,
+        "height": 500
+      },
+      "about": {
+        "width": 650,
+        "height": 440
+      },
+      "experience": {
+        "width": 700,
+        "height": 480
+      },
+      "notepad": {
+        "width": 620,
+        "height": 450
+      },
+      "browser": {
+        "width": 750,
+        "height": 500
+      }
+    },
+    "state_fields": [
+      "id",
+      "type",
+      "title",
+      "x",
+      "y",
+      "width",
+      "height",
+      "zIndex",
+      "isOpen",
+      "isMinimized",
+      "isMaximized",
+      "previousPosition",
+      "previousSize",
+      "isActive"
+    ]
+  },
+  "applications": {
+    "portfolio_explorer": {
+      "window_title": "My Portfolio",
+      "type": "Windows XP File Explorer",
+      "toolbar": [
+        "Back",
+        "Forward",
+        "Up",
+        "Search",
+        "Folders",
+        "Address bar"
+      ],
+      "projects": [
+        {
+          "number": 1,
+          "title": "Employee Attendance Management",
+          "category": "EMPLOYEE ADMINISTRATION",
+          "project_overview": "Managed the monthly attendance records of 113 employees as part of personnel administration, ensuring that attendance data was accurately recorded and systematically documented.",
+          "my_contributions": [
+            "Compiled monthly attendance records for 113 employees.",
+            "Reviewed and cross-checked attendance data to ensure accuracy.",
+            "Prepared attendance summaries for personnel administration purposes."
+          ],
+          "key_value": "Supported accurate record-keeping and systematic management of employee attendance data.",
+          "tools_used": [
+            "Microsoft Excel"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Business Correspondence & Documentation",
+          "category": "OFFICE ADMINISTRATION",
+          "project_overview": "Prepared and managed various correspondence and administrative documents to support formal communication, operational activities, and organizational management.",
+          "my_contributions": [
+            {
+              "role": "Secretary | Digital Office Management Student Association",
+              "items": [
+                "Handled organizational secretarial administration, including the preparation of official letters and internal documents.",
+                "Prepared meeting minutes to document discussions, decisions, and follow-up actions.",
+                "Maintained organizational records and supported administrative requirements for organizational activities."
+              ]
+            },
+            {
+              "role": "General Affairs & Executive Secretariat Support | Internship",
+              "items": [
+                "Assisted in preparing and managing administrative documents related to procurement activities.",
+                "Provided administrative support to the executive secretariat, including document preparation and correspondence.",
+                "Assisted in organizing and maintaining documents to support daily office operations."
+              ]
+            }
+          ],
+          "project_documentation": [
+            {
+              "title": "01. Procurement Documents",
+              "description": "Administrative documentation related to procurement activities."
+            },
+            {
+              "title": "02. Meeting Minutes",
+              "description": "Records of meeting discussions, key decisions, and follow-up actions."
+            },
+            {
+              "title": "03. Organizational Correspondence",
+              "description": "Official letters and correspondence prepared for organizational purposes."
+            }
+          ],
+          "key_value": "Supported effective formal communication and maintained organized administrative documentation.",
+          "tools_used": [
+            "Microsoft Word",
+            "Microsoft Excel",
+            "Google Workspace"
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Incoming & Outgoing Mail Administration",
+          "category": "DOCUMENT CONTROL & MANAGEMENT",
+          "project_overview": "Developed an Excel-based recording system for incoming and outgoing correspondence to improve document management, tracking, and retrieval. The system served as a digital alternative to the previously used manual logbook system.",
+          "my_contributions": [
+            "Developed an Excel-based tracking format for incoming and outgoing correspondence.",
+            "Transitioned manual correspondence records into a digital recording system.",
+            "Organized correspondence data based on relevant information and categories.",
+            "Maintained digital records to make document tracking and retrieval more accessible."
+          ],
+          "key_value": "Improved document accessibility and traceability through a more systematic digital filing system.",
+          "tools_used": [
+            "Microsoft Excel",
+            "Microsoft Office"
+          ]
+        },
+        {
+          "number": 4,
+          "title": "HSE Data & Documentation Management",
+          "category": "HEALTH, SAFETY & ENVIRONMENT",
+          "project_overview": "Managed Health, Safety, and Environment (HSE) data and documentation to support administrative requirements and the recording of occupational health and safety activities within the company.",
+          "my_contributions": [
+            "Entered and updated occupational health and safety (OHS) administrative data.",
+            "Maintained records of Job Safety Analysis (JSA) documentation.",
+            "Assisted in ensuring the completeness and organization of HSE records."
+          ],
+          "key_value": "Supported systematic record-keeping and organized documentation of workplace health and safety activities.",
+          "tools_used": [
+            "Microsoft Excel",
+            "Microsoft Office"
+          ]
+        },
+        {
+          "number": 5,
+          "title": "CRM Chatbot Development",
+          "category": "AI & DIGITAL SOLUTIONS",
+          "project_overview": "Conducted research and developed an AI-powered chatbot prototype to support customer service operations within the company. The project was designed as an alternative to WhatsApp Business Quick Replies, which relied on employee availability and response time.",
+          "my_contributions": [
+            "Researched customer service requirements and potential chatbot applications.",
+            "Identified customer information needs and frequently asked questions.",
+            "Designed chatbot conversation flows and automated responses.",
+            "Developed an AI-powered chatbot prototype as a supporting solution for customer service operations."
+          ],
+          "key_value": "Explored customer service automation as an alternative approach to improving communication efficiency and response processes.",
+          "tools_used": [
+            "AI Tools",
+            "Kommo WhatsApp API"
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Business Operations & Sales Dashboard",
+          "category": "BUSINESS OPERATIONS & DIGITALIZATION",
+          "project_overview": "Developed an integrated dashboard to help an MSME manage and monitor its business activities, including purchases, sales, inventory, and financial transactions. The dashboard was designed to address the challenges of transaction records previously maintained manually through personal WhatsApp conversations.",
+          "my_contributions": [
+            "Identified the business's transaction recording and monitoring requirements.",
+            "Designed the dashboard structure based on operational needs.",
+            "Developed the dashboard using an AI-assisted development approach (vibe coding).",
+            "Entered and managed purchase, sales, inventory, and financial transaction data.",
+            "Organized business data into a centralized dashboard with visual representations."
+          ],
+          "key_value": "Enabled centralized transaction recording and provided a clearer overview of business activities through data visualization.",
+          "tools_used": [
+            "Spreadsheet / Database",
+            "Google AI Studio",
+            "Google Antigravity",
+            "Supabase",
+            "GitHub"
+          ]
+        },
+        {
+          "number": 7,
+          "title": "Task & Schedule Management",
+          "category": "TASK PLANNING & PROGRESS MONITORING",
+          "project_overview": "Developed a personal task and schedule management system using Trello to organize work priorities, establish timelines, and monitor task completion. The system applies the Kanban Board method, categorizing activities into different stages: Backlog, To Do, Doing, and Done.",
+          "my_contributions": [
+            "Organized task lists based on priorities and work requirements.",
+            "Created timelines and assigned deadlines to establish a structured workflow.",
+            "Categorized tasks according to their progress using the Kanban Board system.",
+            "Monitored task completion to ensure activities remained on schedule.",
+            "Managed checklists and task details to keep track of each stage of completion."
+          ],
+          "key_value": "Strengthened task planning, time management, prioritization, and progress monitoring through a structured task management system.",
+          "tools_used": [
+            "Trello"
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Public Relations & Media Management",
+          "category": "PUBLIC RELATIONS & COMMUNICATION",
+          "project_overview": "Participated in various organizational and community activities involving public relations, communication coordination, and social media management. These experiences include coordinating the Public Relations team for Universitas Airlangga's Faculty of Vocational Studies freshman orientation program and managing social media content for the Belajar Bersama Komunitas (BBK) community program.",
+          "my_contributions": [
+            {
+              "role": "Faculty of Vocational Studies Freshman Orientation (PKKMB) 2023 | Universitas Airlangga",
+              "items": [
+                "Coordinated the Public Relations team for a freshman orientation program welcoming approximately 2,100 new students from 19 study programs.",
+                "Managed communication and coordination with speakers, committee members, and external parties.",
+                "Supported technical readiness and smooth communication throughout the event.",
+                "Ensured that event-related information and communication needs were properly delivered."
+              ]
+            },
+            {
+              "role": "Belajar Bersama Komunitas (BBK)",
+              "items": [
+                "Managed the community's TikTok account for activity documentation and publication.",
+                "Prepared and managed video content to document community activities.",
+                "Performed basic video editing to make content more engaging and informative."
+              ]
+            }
+          ],
+          "key_value": "Developed communication, team coordination, external relations, and social media management skills to support event publication and documentation.",
+          "tools_used": [
+            "TikTok",
+            "CapCut"
+          ]
+        },
+        {
+          "number": 9,
+          "title": "Event Support & Coordination",
+          "category": "EVENT OPERATIONS, PARTNERSHIP & COORDINATION",
+          "project_overview": "Participated in various events through administrative support, partnership management, event concept development, and operational coordination. These experiences include student organization events, freshman orientation programs, and an international conference conducted virtually.",
+          "my_contributions": [
+            {
+              "role": "Dekan Cup Vokasi 2023 | Sponsorship Team",
+              "period": "August – October 2023",
+              "items": [
+                "Prepared sponsorship proposals and partnership materials to support event funding.",
+                "Identified and mapped potential corporate partners based on event requirements.",
+                "Communicated with prospective sponsors and negotiated partnership and branding packages."
+              ]
+            },
+            {
+              "role": "Metaverse 1.0 | Event Management Committee",
+              "period": "August – December 2023",
+              "items": [
+                "Developed a digital-themed event concept for the Digital Office Management freshman welcoming program.",
+                "Prepared the operational rundown to structure the event flow and activities.",
+                "Designed virtual and digital interaction flows to encourage participant engagement and create an interactive orientation experience."
+              ]
+            },
+            {
+              "role": "International Conference 2024 | Event Management Committee",
+              "period": "November 2024",
+              "items": [
+                "Supported technical preparation and operational arrangements for an international conference conducted through Zoom Meeting and Webinar.",
+                "Prepared and monitored the session timeline to help ensure smooth event execution.",
+                "Managed virtual welcoming and breakout room arrangements for international speakers and conference delegates.",
+                "Supported communication and coordination throughout the event."
+              ]
+            }
+          ],
+          "key_values": [
+            "Event Planning & Concept Development",
+            "Sponsorship & Partnership Management",
+            "Operational Planning & Coordination",
+            "Timeline & Rundown Management",
+            "Virtual Event Support",
+            "Communication & Stakeholder Engagement"
+          ],
+          "tools_used": [
+            "Microsoft Office (Word, Excel, PowerPoint)",
+            "Zoom Meeting & Webinar"
+          ]
+        }
+      ],
+      "project_document_template": [
+        "Project title",
+        "Project category",
+        "Project Overview",
+        "My Contributions",
+        "Key Value",
+        "Tools Used",
+        "Project Documentation (only where supplied)",
+        "Visual documentation assets (to be supplied; do not fabricate)"
+      ]
+    },
+    "about_explorer": {
+      "window_title": "About Me",
+      "folders": {
+        "About Me": {
+          "content": "A graduate of the Applied Bachelor's Degree in Digital Office Management from Universitas Airlangga, with a GPA of 3.64/4.00 and internship experience in office administration, Human Resources and General Affairs (HRGA), and Quality, Safety, Health, and Environment (QSHE).\n\nExperienced in document management, personnel administration, data processing, and operational support. I combine administrative expertise with digital technology and AI-assisted development to create more structured, efficient, and practical workflow solutions."
+        },
+        "Education": {
+          "degree": "Applied Bachelor's Degree in Digital Office Management",
+          "institution": "Universitas Airlangga",
+          "gpa": "3.64/4.00",
+          "period": "2022–2026"
+        }
+      }
+    },
+    "experience": {
+      "window_title": "My Professional Experience",
+      "experiences": [
+        {
+          "position": "HRGA & QSHE Intern",
+          "organization": "PT SUCOFINDO",
+          "period": "August – December 2025"
+        },
+        {
+          "position": "Administration Intern",
+          "organization": "Universitas Airlangga Secretariat",
+          "period": "May – July 2025"
+        }
+      ],
+      "display_rule": "Display the supplied role, organization, and period exactly. Do not add responsibilities here beyond the supplied project content unless explicitly approved."
+    },
+    "cv": {
+      "window_title": "Zahrina_CV.txt",
+      "content_source": "Use the actual CV file or verified Google Drive URL supplied by the owner.",
+      "download_label": "Download CV",
+      "url_placeholder": "INSERT_VERIFIED_CV_URL",
+      "fallback": "If the CV file or URL is unavailable, show a clear unavailable message. Do not fabricate a download URL."
+    },
+    "email": {
+      "address": "zahrinafanani.work@gmail.com",
+      "href": "mailto:zahrinafanani.work@gmail.com"
+    },
+    "connect_browser": {
+      "window_title": "Connect With Me - Internet Explorer",
+      "headline": "Let's Talk About Your Next Hire.",
+      "description": "For professional inquiries, collaboration opportunities, or potential employment opportunities, feel free to get in touch.",
+      "contacts": {
+        "email": "zahrinafanani.work@gmail.com",
+        "phone": "+62 823-3511-2584",
+        "linkedin": "https://www.linkedin.com/in/zahrinasalmadinafanani/",
+        "instagram": "https://www.instagram.com/zahrinafanani/"
+      }
+    }
+  },
+  "taskbar_and_start_menu": {
+    "taskbar": {
+      "position": "Fixed at bottom of desktop",
+      "left": "Green Start button with Windows-inspired logo",
+      "center": "Running application buttons with active and minimized states",
+      "right": [
+        "Sound toggle",
+        "System tray icons",
+        "Live digital clock"
+      ]
+    },
+    "start_menu": {
+      "profile_name": "Zahrina Salmadina Fanani",
+      "left_items": [
+        "My Portfolio",
+        "About Me",
+        "Experience",
+        "Curriculum Vitae",
+        "Connect With Me"
+      ],
+      "right_items": [
+        "My Documents",
+        "My Computer",
+        "Control Panel",
+        "Help and Support"
+      ],
+      "bottom_items": [
+        "Log Off",
+        "Turn Off Computer"
+      ],
+      "unsupported_actions": "Show a small Windows-style notification instead of pretending to execute operating-system actions."
+    },
+    "clock": {
+      "source": "JavaScript Date",
+      "timezone": "Visitor device local timezone",
+      "format_example": "5:26 PM",
+      "hardcoded": false
+    }
+  },
+  "technical_recommendations": {
+    "preferred_stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Custom CSS"
+    ],
+    "architecture": "Reusable component architecture with centralized window manager and centralized portfolio content data.",
+    "suggested_components": [
+      "BootScreen",
+      "Desktop",
+      "DesktopIcon",
+      "WindowManager",
+      "WindowFrame",
+      "Taskbar",
+      "StartMenu",
+      "SystemTray",
+      "DigitalClock",
+      "ExplorerWindow",
+      "NotepadWindow",
+      "ExperienceWindow",
+      "BrowserWindow"
+    ],
+    "suggested_data_files": [
+      "profile.ts",
+      "projects.ts",
+      "education.ts",
+      "experiences.ts",
+      "socialLinks.ts",
+      "cv.ts"
+    ],
+    "asset_directories": [
+      "assets/wallpaper/",
+      "assets/icons/",
+      "assets/profile/",
+      "assets/projects/",
+      "assets/sounds/",
+      "assets/documents/"
+    ],
+    "implementation_order": [
+      "Visual foundation: boot screen, desktop, wallpaper, icons, taskbar",
+      "Window engine: drag, resize, minimize, maximize, restore, close, stacking",
+      "Applications: Explorer, About Me, Experience, CV, Email, Connect browser",
+      "Interactions: Start Menu, clock, audio, keyboard and touch",
+      "Content integration, responsive QA, and deployment"
+    ]
+  },
+  "assets_and_inputs_still_required": {
+    "profile_photo": "Not supplied in the portfolio content; insert only if owner provides one.",
+    "project_images": "Not supplied in the portfolio content; use only genuine documentation supplied by owner.",
+    "cv_pdf_or_drive_url": "Not supplied; must be provided before enabling actual CV download.",
+    "sound_assets": "Select legally usable assets or omit sound effects.",
+    "additional_external_project_links": "Not supplied; do not invent."
+  },
+  "quality_acceptance": [
+    "Boot experience and ENTER transition work.",
+    "All six desktop icons work.",
+    "All nine project folders display the supplied content without alteration.",
+    "About Me and Education display the supplied content without alteration.",
+    "The two professional experience entries display the supplied dates and organizations.",
+    "CV download uses a real, verified file or URL.",
+    "Email and supplied social links work.",
+    "Minimize, maximize, restore, close, drag, and resize work.",
+    "Multiple windows can coexist and taskbar state remains synchronized.",
+    "Start Menu and live clock work.",
+    "Audio is muted by default and controlled by the visitor.",
+    "Mobile experience is usable.",
+    "No invented content, dead controls, or fabricated URLs."
+  ],
+  "revision_2": {
+    "revision_name": "Post-ENTER warning, social desktop shortcuts, and mini-game",
+    "content_preservation": {
+      "existing_portfolio_content_must_remain_unchanged": true,
+      "existing_nine_projects_must_remain_unchanged": true,
+      "existing_profile_education_experience_and_contact_data_must_remain_unchanged": true,
+      "note": "This revision adds interface behavior and a mini-game. It does not authorize edits to existing portfolio copy."
+    },
+    "post_enter_device_warning": {
+      "trigger": "Immediately after the visitor clicks ENTER on the boot screen.",
+      "placement": "Windows XP-style system warning dialog displayed over the desktop.",
+      "title": "System Notice",
+      "headline": "For the best experience",
+      "message": "This portfolio is best experienced on a laptop or desktop. You can still continue on your current device, but some desktop-style interactions may feel more comfortable on a larger screen.",
+      "buttons": [
+        {
+          "label": "Continue",
+          "action": "Close the warning and enable desktop interaction."
+        }
+      ],
+      "behavior": [
+        "Show once after each fresh boot/visit session.",
+        "Do not block access; the visitor can continue on any device.",
+        "Do not show again when opening applications during the same session.",
+        "Keep the dialog within narrow viewports and make controls touch-friendly.",
+        "Use an authentic Windows XP Luna dialog style with a warning icon."
+      ],
+      "accessibility": [
+        "Dialog receives focus when displayed.",
+        "Continue button is keyboard accessible.",
+        "Use an accessible dialog label and description."
+      ]
+    },
+    "desktop_social_shortcuts": [
+      {
+        "label": "LinkedIn",
+        "icon": "Windows XP-style shortcut with recognizable LinkedIn mark",
+        "href": "https://www.linkedin.com/in/zahrinasalmadinafanani/",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "action": "Open the supplied LinkedIn profile in a new browser tab."
+      },
+      {
+        "label": "Instagram",
+        "icon": "Windows XP-style shortcut with recognizable Instagram mark",
+        "href": "https://www.instagram.com/zahrinafanani/",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "action": "Open the supplied Instagram profile in a new browser tab."
+      },
+      {
+        "label": "Phone",
+        "icon": "Windows XP-style phone shortcut",
+        "href": "tel:+6282335112584",
+        "action": "Invoke the device's default phone/dialer application where supported."
+      }
+    ],
+    "mini_game": {
+      "desktop_icon": {
+        "label": "Pixel Catch",
+        "icon": "Windows XP-style retro game shortcut",
+        "application": "pixel_catch_game"
+      },
+      "window_title": "Pixel Catch",
+      "concept": "A short, cheerful pixel-art catching game that gives visitors an optional activity without distracting from the portfolio.",
+      "gameplay": {
+        "objective": "Move the player left and right to catch falling stars and collect points before the timer ends.",
+        "duration_seconds": 30,
+        "controls": {
+          "desktop": [
+            "Left Arrow",
+            "Right Arrow",
+            "A",
+            "D"
+          ],
+          "mobile": [
+            "On-screen left control",
+            "On-screen right control",
+            "Touch/drag player movement"
+          ]
+        },
+        "scoring": {
+          "star_caught": 10,
+          "missed_star": 0
+        },
+        "difficulty": "Start easy and gradually increase falling-object speed slightly.",
+        "game_states": [
+          "Ready",
+          "Playing",
+          "Paused",
+          "Game Over"
+        ],
+        "buttons": [
+          "Start Game",
+          "Pause",
+          "Resume",
+          "Play Again"
+        ]
+      },
+      "visual_style": {
+        "theme": "Windows XP-era pixel arcade",
+        "palette": [
+          "Windows XP blue",
+          "sky blue",
+          "green",
+          "yellow"
+        ],
+        "art_direction": "Simple pixel sprites, clear contrast, minimal clutter, playful but not childish."
+      },
+      "requirements": [
+        "Open in its own draggable Windows XP-style application window.",
+        "Remain optional and never interrupt portfolio browsing.",
+        "Pause when minimized or hidden.",
+        "Do not start until the visitor presses Start Game.",
+        "Show score, remaining time, and a clear game-over state.",
+        "Support keyboard and touch controls.",
+        "Respect reduced-motion preferences where practical.",
+        "Require no login or external service.",
+        "Never cover or replace portfolio content."
+      ]
+    },
+    "updated_desktop_icon_order": {
+      "existing_portfolio_shortcuts": [
+        "My Portfolio",
+        "About Me",
+        "Experience",
+        "Curriculum Vitae",
+        "Email",
+        "Connect With Me"
+      ],
+      "additional_shortcuts": [
+        "LinkedIn",
+        "Instagram",
+        "Phone",
+        "Pixel Catch"
+      ],
+      "layout_rule": "Add the four new shortcuts in available Windows XP-style desktop grid positions without overlapping existing icons."
+    },
+    "acceptance_tests": [
+      "After ENTER, the desktop appears and System Notice is shown.",
+      "Continue closes the notice and enables desktop interaction.",
+      "The notice does not reappear during the same session.",
+      "LinkedIn and Instagram open their supplied URLs.",
+      "Phone opens the device phone handler using the supplied number.",
+      "Pixel Catch opens in its own Windows XP-style window.",
+      "Pixel Catch supports start, pause, resume, replay, keyboard and touch controls.",
+      "Pixel Catch pauses when minimized or hidden.",
+      "All original desktop shortcuts, applications, and portfolio content remain intact."
+    ]
+  }
+}

@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --xp-font-system: "Tahoma", "Microsoft Sans Serif", "MS Sans Serif", Arial, sans-serif;
+    --xp-font-pixel: "Pixelify Sans", monospace;
+    --xp-font-mono: "Lucida Console", "Courier New", monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--xp-font-system);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-pixel {
+  font-family: var(--xp-font-pixel);
+}
+
+.font-xp {
+  font-family: var(--xp-font-system);
+}
+
+.font-xp-mono {
+  font-family: var(--xp-font-mono);
+}
+
+/* Windows XP Luna Title Bars */
+.xp-titlebar-active {
+  background: linear-gradient(
+    180deg,
+    #0a6aff 0%,
+    #3d95ff 6%,
+    #2583ff 14%,
+    #0666f7 45%,
+    #0055e5 85%,
+    #0046c7 95%,
+    #003da8 100%
+  );
+  border-bottom: 1px solid #00359a;
+}
+
+.xp-titlebar-inactive {
+  background: linear-gradient(
+    180deg,
+    #9ab5ec 0%,
+    #a8c0f0 8%,
+    #8aa7e3 45%,
+    #7795d8 90%,
+    #6a88cc 100%
+  );
+  border-bottom: 1px solid #5976b8;
+}
+
+/* Windows XP Luna Window Frame */
+.xp-window-frame-active {
+  border: 3px solid #0055e5;
+  box-shadow:
+    inset 0 0 0 1px #4c96ff,
+    0 10px 30px rgba(0, 20, 70, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.xp-window-frame-inactive {
+  border: 3px solid #7795d8;
+  box-shadow:
+    inset 0 0 0 1px #b0c4ee,
+    0 4px 14px rgba(0, 20, 60, 0.24);
+}
+
+/* Windows XP Taskbar */
+.xp-taskbar {
+  background: linear-gradient(
+    180deg,
+    #3d88f7 0%,
+    #245edc 10%,
+    #2157d5 48%,
+    #1c4ec7 88%,
+    #1740a8 100%
+  );
+  border-top: 1px solid #63a4ff;
+}
+
+.xp-start-btn {
+  background: linear-gradient(
+    180deg,
+    #5ec258 0%,
+    #45ad40 12%,
+    #369531 50%,
+    #297f25 88%,
+    #1f641c 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset -2px 0 3px rgba(0, 0, 0, 0.22),
+    2px 0 4px rgba(0, 0, 0, 0.3);
+}
+
+.xp-start-btn:hover {
+  background: linear-gradient(
+    180deg,
+    #6cd066 0%,
+    #50bd4a 12%,
+    #3ea538 50%,
+    #2f8f2b 88%,
+    #247120 100%
+  );
+}
+
+.xp-start-btn-open {
+  background: linear-gradient(
+    180deg,
+    #236b1f 0%,
+    #2b7f26 30%,
+    #348f2e 85%,
+    #48a342 100%
+  );
+  box-shadow:
+    inset 1px 2px 4px rgba(0, 0, 0, 0.45),
+    2px 0 4px rgba(0, 0, 0, 0.25);
+}
+
+.xp-taskbar-item {
+  background: linear-gradient(
+    180deg,
+    #5293f7 0%,
+    #3c80f0 15%,
+    #2f70df 85%,
+    #235ec7 100%
+  );
+  border: 1px solid #1b4db3;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.xp-taskbar-item:hover {
+  background: linear-gradient(
+    180deg,
+    #68a3fb 0%,
+    #4c8ef7 15%,
+    #3b7ceb 85%,
+    #2b68d4 100%
+  );
+}
+
+.xp-taskbar-item-active {
+  background: linear-gradient(
+    180deg,
+    #16409c 0%,
+    #1a4cb4 22%,
+    #1d53c2 85%,
+    #225ed4 100%
+  );
+  border: 1px solid #103280;
+  box-shadow:
+    inset 1px 2px 3px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.xp-tray {
+  background: linear-gradient(
+    180deg,
+    #1996ea 0%,
+    #1183d8 15%,
+    #0e78cb 85%,
+    #0b67b5 100%
+  );
+  border-left: 1px solid #10499e;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Windows XP Classic Bevel Button */
+.xp-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 85%, #d6d0be 100%);
+  border: 1px solid #003c74;
+  box-shadow: inset 0 1px 0 #ffffff;
+  color: #000000;
+}
+
+.xp-btn:hover:not(:disabled) {
+  box-shadow:
+    inset 0 0 0 1px #fcd37b,
+    inset 0 1px 0 #ffffff;
+}
+
+.xp-btn:active:not(:disabled) {
+  background: linear-gradient(180deg, #dcd7c3 0%, #ece9d8 100%);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* XP Blue Explorer Left Task Pane */
+.xp-task-pane {
+  background: linear-gradient(180deg, #7ba2e7 0%, #6375d6 100%);
+}
+
+.xp-task-card-header {
+  background: linear-gradient(90deg, #ffffff 0%, #c6d3f7 100%);
+  color: #215dc6;
+}
+
+/* Boot Screen Segmented Loader */
+@keyframes xp-boot-slide {
+  0% {
+    transform: translateX(-84px);
+  }
+  100% {
+    transform: translateX(260px);
+  }
+}
+
+.xp-boot-segments {
+  animation: xp-boot-slide 1.35s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-boot-segments {
+    animation: none;
+    transform: translateX(80px);
+  }
+}
+
+/* Classic XP Icon Label Shadow */
+.xp-icon-shadow {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.9),
+    0 0 4px rgba(0, 0, 0, 0.75);
+}
+
+.xp-title-shadow {
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Custom subtle XP-style scrollbars inside windows */
+.xp-scroll::-webkit-scrollbar {
+  width: 15px;
+  height: 15px;
+}
+
+.xp-scroll::-webkit-scrollbar-track {
+  background: #f1efe2;
+  border-left: 1px solid #d4d0c8;
+}
+
+.xp-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #dce5f9 0%, #bfd0f5 50%, #9eb9ef 100%);
+  border: 1px solid #7f9db9;
+}
+
+.xp-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #cddbf8 0%, #abc2f2 50%, #8aa9eb 100%);
+}
